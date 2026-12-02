@@ -1,0 +1,24 @@
+response_id,topics
+2,Service
+3,Price
+4,Food
+7,Service
+8,Price
+10,Praise
+12,Praise
+18,Praise;Price
+21,Praise;Food;Other items
+22,Praise;Other items
+24,Food
+25,Food
+27,Price
+28,Food
+31,Praise
+33,Praise
+37,Service;The place
+38,Service
+41,Food
+42,Praise
+43,Praise
+45,Praise
+46,The place
