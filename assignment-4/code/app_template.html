@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has tried the new stuff? | Beggars Pizza survey</title>
+<style>
+:root {
+  --paper: #f3ede1; --ink: #1d1b19; --ink2: #5e5850; --line: #d9d0bf;
+  --tried: #1d1b19; --heard: #e0452b; --unaware: #cdc5b3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.4; }
+.page { max-width: 1200px; margin: 0 auto; padding: 44px 36px 60px; }
+.top { margin-bottom: 30px; }
+h1 { font-size: 54px; line-height: 1.02; margin: 0; font-weight: 700; letter-spacing: -.025em; }
+.controls { display: flex; gap: 44px; flex-wrap: wrap; margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.ctl small { display: block; font-size: 13px; color: var(--ink2); margin-bottom: 6px; }
+.chips { display: flex; gap: 20px; flex-wrap: nowrap; }
+.chip { font: inherit; font-size: 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink2); padding: 2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.chip:hover { color: var(--ink); }
+.chip .t { display: inline-flex; flex-direction: column; align-items: center; }
+.chip .t::after { content: attr(data-t); font-weight: 700; height: 0; visibility: hidden; overflow: hidden; }
+.chip[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+.chip i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.main { display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: start; }
+@media (max-width: 960px) { .main, .top { grid-template-columns: 1fr; } }
+.grp { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 16px 12px; margin: 0 -12px; border: 0; width: calc(100% + 24px); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 6px;}
+.grp:hover { background: rgba(0,0,0,.035); }
+.grp[aria-pressed="true"] { background: rgba(29,27,25,.08); }
+.grp.dim { opacity: .5; }
+.gname { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.gname small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink2); letter-spacing: 0; margin-top: 2px; }
+.dots { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; min-height: 28px; }
+.dot { border-radius: 50%; flex: none; transition: opacity .2s, transform .1s; }
+.dot:hover { transform: scale(1.18); }
+.dot.t { background: var(--tried); } .dot.h { background: var(--heard); } .dot.u { background: var(--unaware); }
+.dot.said { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); margin: 3px; }
+.dot.ghost { opacity: .13; }
+.note { font-size: 14px; color: var(--ink); margin-top: 8px; line-height: 1.3; display: block; }
+.side { position: sticky; top: 20px; }
+.side h2 { font-size: 20px; margin: 0 0 4px; font-weight: 700; letter-spacing: -.01em; }
+.side .ask { font-size: 14px; color: var(--ink2); margin: 0 0 14px; }
+.sum { min-height: 44px; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin: 0 0 4px; max-width: 560px; }
+.asktop { font-size: 13px; color: var(--ink2); margin: 0 0 18px; }
+.read { font-size: 16px; line-height: 1.5; margin: 0 0 8px; max-width: 600px; min-height: 78px; }
+.sread { font-size: 15px; line-height: 1.5; margin: 0 0 16px; min-height: 44px; }
+.meas { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 12px; padding: 7px 0; font-size: 15px; }
+.rt { position: relative; height: 1px; background: var(--ink2); }
+.rt .tk { position: absolute; top: -4px; width: 1px; height: 9px; background: var(--ink2); }
+.rt .all { position: absolute; top: -8px; width: 2px; height: 17px; background: var(--ink2); margin-left: -1px; opacity: .6; }
+.rt .me { position: absolute; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); margin-left: -7px; }
+#meas { margin-bottom: 36px; }
+.meas b { text-align: right; }
+.scale { display: grid; grid-template-columns: 96px 1fr 34px; gap: 12px; font-size: 12px; color: var(--ink2); }
+.scale div { display: flex; justify-content: space-between; }
+.hnote { font-size: 13px; color: var(--ink2); margin: 10px 0 34px; }
+.quotes { max-height: 300px; overflow: auto; }
+.q { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.q small { display: block; color: var(--ink2); font-size: 12px; margin-bottom: 2px; }
+.empty { font-size: 14px; color: var(--ink2); }
+.tchips { flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 12px; }
+.tchips .chip { font-size: 14px; }
+.tog { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 36px; padding: 14px 0; font: inherit; font-size: 17px; font-weight: 700; background: none; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); color: var(--ink); cursor: pointer; text-align: left; }
+.tog span { font-weight: 400; font-size: 22px; }
+.says { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 22px 0 6px; }
+.says[hidden] { display: none; }
+.says h3 { font-size: 15px; margin: 0 0 8px; }
+.says p { font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+.says .fine { font-size: 13px; color: var(--ink2); }
+@media (max-width: 960px) { .says { grid-template-columns: 1fr; gap: 18px; } }
+.foot { margin-top: 40px; font-size: 12.5px; color: var(--ink2); max-width: 720px; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 13px; padding: 9px 12px; border-radius: 6px; opacity: 0; transition: opacity .1s; max-width: 280px; z-index: 9; }
+#tip small { opacity: .7; display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <h1>Who has tried the new items on the menu?</h1>
+  </div>
+
+  <div class="controls">
+    <div class="ctl"><small>Group people by</small><div class="chips" id="groupby"></div></div>
+    <div class="ctl"><small>How often they visit</small><div class="chips" id="freq"></div></div>
+    <div class="ctl"><small>Show only</small><div class="chips" id="status"></div></div>
+  </div>
+
+  <div class="main">
+    <div>
+      <p class="sum" id="sum"></p>
+      <p class="asktop">Each dot is one person. A bigger dot means a happier visit, and a ring means they left a comment. The new items are calzones, caramelized deep dish and gourmet popcorn.</p>
+      <div id="groups"></div>
+    </div>
+    <aside class="side">
+      <h2 id="who">Everyone</h2>
+      <div id="meas"></div>
+      <h2>What they wrote</h2>
+      <div class="chips tchips" id="topics"></div>
+      <div class="quotes" id="quotes"></div>
+    </aside>
+  </div>
+  <button class="tog" id="tog" aria-expanded="false">What does this say?<span id="plus">+</span></button>
+  <div class="says" id="says" hidden>
+    <div><h3>Who has tried the new items</h3><p id="p1"></p></div>
+    <div><h3>How they felt about the visit</h3><p id="p2"></p></div>
+    <div><h3>What then?</h3><div id="p3"></div></div>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+<div id="tip"></div>
+
+<script>
+const DATA = __DATA__;
+const AGES = ["Under 18", "18-24", "25-34", "35-44", "45-54", "55+"];
+const FREQS = ["First Time", "Occasionally", "Regularly"];
+const FREQ_NAME = { "First Time": "First time", "Occasionally": "Sometimes", "Regularly": "Regularly" };
+const ST = [
+  { key: "Tried at least one", c: "t", short: "Tried one", color: "var(--tried)" },
+  { key: "Heard of them, haven't tried", c: "h", short: "Heard, haven't tried", color: "var(--heard)" },
+  { key: "Haven't heard of them", c: "u", short: "Never heard", color: "var(--unaware)" }
+];
+const MEAS = [["satisfaction", "Overall"], ["food", "Food"], ["service", "Service"], ["atmosphere", "Atmosphere"]];
+const TOPICS = ["Praise", "Food", "Price", "Service", "Other items", "The place"];
+const state = { by: "age_range", freq: "All", status: new Set(), topic: "All", picked: new Set() };
+const $ = id => document.getElementById(id);
+const tip = $("tip");
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const label = (by, v) => by === "visit_freq" ? FREQ_NAME[v] : v;
+const mean = (rows, k) => { const v = rows.map(r => r[k]).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const active = r => (state.freq === "All" || r.visit_freq === state.freq) && (state.status.size === 0 || state.status.has(r.new_items_status)) && (state.topic === "All" || r.topics.includes(state.topic));
+const stClass = r => ST.find(s => s.key === r.new_items_status).c;
+
+function chips(el, items, isOn, onClick) {
+  el.innerHTML = items.map(([v, t, extra]) => `<button class="chip ${extra ? "st" : ""}" data-v="${v}" aria-pressed="${isOn(v)}">${extra || ""}<span class="t" data-t="${t}">${t}</span></button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b) onClick(b.dataset.v); };
+}
+
+function render() {
+  chips($("groupby"), [["age_range", "Age"], ["visit_freq", "Visit frequency"]], v => v === state.by,
+        v => { if (v !== state.by) { state.by = v; state.picked.clear(); if (v === "visit_freq") state.freq = "All"; } render(); });
+  chips($("freq"), [["All", "Anyone"], ...FREQS.map(f => [f, FREQ_NAME[f]])], v => v === state.freq,
+        v => { state.freq = v; render(); });
+  chips($("status"), ST.map(s => [s.key, s.short, `<i style="background:${s.color}"></i>`]), v => state.status.has(v),
+        v => { state.status.has(v) ? state.status.delete(v) : state.status.add(v); render(); });
+  chips($("topics"), [["All", "All"], ...TOPICS.map(t => [t, t + " " + DATA.filter(r => r.topics.includes(t)).length])], v => v === state.topic,
+        v => { state.topic = v; render(); });
+
+  const groups = state.by === "age_range" ? AGES : FREQS;
+  const anyPicked = state.picked.size > 0;
+  const stats = [];
+  const html = groups.map(g => {
+    const people = DATA.filter(r => r[state.by] === g);
+    const act = people.filter(active);
+    const n = act.length;
+    const heard = act.filter(r => r.new_items_status === ST[1].key).length;
+    stats.push({ g, n, heard, never: act.filter(r => r.new_items_status === ST[2].key).length, tried: act.filter(r => r.new_items_status === ST[0].key).length });
+    const sorted = [...people].sort((a, b) => ST.findIndex(s => s.key === a.new_items_status) - ST.findIndex(s => s.key === b.new_items_status) || b.satisfaction - a.satisfaction);
+    const dots = sorted.map(r => {
+      const size = Math.round(8 + r.satisfaction * 3.4);
+      return `<span class="dot ${stClass(r)} ${r.comment.trim() ? "said" : ""} ${active(r) ? "" : "ghost"}" style="width:${size}px;height:${size}px" data-id="${r.response_id}"></span>`;
+    }).join("");
+    const pressed = state.picked.has(g);
+    return `<button class="grp ${anyPicked && !pressed ? "dim" : ""}" data-g="${g}" aria-pressed="${pressed}">
+      <span class="gname">${label(state.by, g)}<small>${n}${n !== people.length ? " of " + people.length : ""} ${people.length === 1 ? "person" : "people"}</small></span>
+      <span class="dots">${dots}</span></button>`;
+  }).join("");
+  $("groups").innerHTML = html;
+  document.querySelectorAll(".grp").forEach(b => b.onclick = () => {
+    const g = b.dataset.g; state.picked.has(g) ? state.picked.delete(g) : state.picked.add(g); render();
+  });
+  document.querySelectorAll(".dot").forEach(d => {
+    const r = DATA.find(x => x.response_id == d.dataset.id);
+    d.onmousemove = e => {
+      tip.innerHTML = `<small>${r.age_range} · ${FREQ_NAME[r.visit_freq]} · ${r.new_items_status.toLowerCase()}</small>Overall ${r.satisfaction}/5 · food ${r.food} · service ${r.service}` + (r.comment.trim() ? `<br><br>“${esc(r.comment.trim())}”` : "");
+      tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 16, innerWidth - 300) + "px"; tip.style.top = (e.clientY + 16) + "px";
+    };
+    d.onmouseleave = () => tip.style.opacity = 0;
+  });
+
+  // plain-language reading of the dots
+  const tot = { tried: 0, heard: 0, never: 0 }; stats.forEach(x => { tot.tried += x.tried; tot.heard += x.heard; tot.never += x.never; });
+  const N = tot.tried + tot.heard + tot.never;
+  const big = stats.filter(x => x.n >= 5);
+  const topHeard = [...big].sort((a, b) => b.heard / b.n - a.heard / a.n)[0];
+  const topNever = [...big].sort((a, b) => b.never / b.n - a.never / a.n)[0];
+  const topTried = [...big].sort((a, b) => b.tried / b.n - a.tried / a.n)[0];
+  const nm = x => (state.by === "age_range" ? "ages " : "") + label(state.by, x.g).toLowerCase().replace("ages 55+", "55 and over");
+  let txt = "";
+  if (N === 0) txt = "No one matches these filters.";
+  else {
+    txt = `Of the ${N} people shown, ${tot.tried} have tried a new item, ${tot.heard} know about them but haven't, and ${tot.never} have never heard of them. `;
+    if (big.length >= 2) {
+      txt += `${label(state.by, topHeard.g)} is the group most likely to know about them without trying them (${topHeard.heard} of ${topHeard.n}), and ${label(state.by, topNever.g)} is the most likely to have never heard of them (${topNever.never} of ${topNever.n}). `;
+    }
+    txt += "Groups under 5 people aren't compared.";
+  }
+
+  // side panel
+  const pool = DATA.filter(active);
+  const group = anyPicked ? pool.filter(r => state.picked.has(r[state.by])) : pool;
+  const names = groups.filter(g => state.picked.has(g)).map(g => label(state.by, g));
+  $("who").textContent = anyPicked ? names.join(" + ") : "Everyone";
+  const notTried = group.filter(r => r.new_items_status !== ST[0].key).length;
+  const phr = { "Tried at least one": "tried a new item", "Heard of them, haven't tried": "know about them but haven't tried", "Haven't heard of them": "have never heard of them" };
+  const filt = [];
+  if (state.status.size) filt.push([...state.status].map(k => phr[k]).join(", or "));
+  if (state.topic !== "All") filt.push("wrote about " + state.topic.toLowerCase());
+  $("sum").textContent = !group.length ? "Nobody matches these filters."
+    : filt.length ? `Showing the ${group.length} ${group.length === 1 ? "person" : "people"} who ${filt.join(" and ")}.`
+    : `${notTried} of ${group.length} ${group.length === 1 ? "person hasn't" : "people haven't"} tried any of the new items.`;
+
+  const pos = v => (v - 1) / 4 * 100;
+  $("meas").innerHTML = MEAS.map(([k, name]) => {
+    const m = mean(group, k);
+    return `<div class="meas"><span>${name}</span><span class="rt">${[1,2,3,4,5].map(v => `<i class="tk" style="left:${pos(v)}%"></i>`).join("")}
+      ${m !== null ? `<i class="me" style="left:${pos(m)}%"></i>` : ""}</span><b>${m !== null ? m.toFixed(1) : "–"}</b></div>`;
+  }).join("") + `<div class="scale"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>`;
+
+  const low = group.filter(r => r.satisfaction <= 3).length;
+  const said = group.filter(r => r.comment.trim());
+  const price = said.filter(r => r.topics.includes("Price")).length;
+  $("quotes").innerHTML = said.length ? said.map(r =>
+    `<div class="q"><small>${r.age_range}, ${FREQ_NAME[r.visit_freq].toLowerCase()}, rated the visit ${r.satisfaction}/5</small>${esc(r.comment.trim())}</div>`).join("")
+    : `<p class="empty">Nobody here left a comment.</p>`;
+
+  // the reading, shown only when the visitor opens it
+  const gN = group.length;
+  const gt = group.filter(r => r.new_items_status === ST[0].key).length, gh = group.filter(r => r.new_items_status === ST[1].key).length, gn = group.filter(r => r.new_items_status === ST[2].key).length;
+  const scope = anyPicked ? names.join(" and ") : "all the groups";
+  let p1 = "", p2 = "", p3 = [];
+  if (gN) {
+    p1 = anyPicked
+      ? `In ${scope}, ${gt} of ${gN} have tried a new item, ${gh} know about them but haven't, and ${gn} have never heard of them.`
+      : txt;
+    const gm = mean(group, "satisfaction"), am = mean(pool, "satisfaction"), d = gm - am;
+    const rel = !anyPicked ? "" : Math.abs(d) < 0.2 ? ", about the same as everyone else" : (d > 0 ? ", a bit higher than everyone else" : ", a bit lower than everyone else");
+    const best = MEAS.slice(1).map(([k, nme]) => [nme, mean(group, k)]).filter(x => x[1] !== null).sort((a, b) => b[1] - a[1])[0];
+    p2 = `${anyPicked ? "They" : "People"} rated the visit ${gm.toFixed(1)} out of 5${rel}. ${best[0]} scored highest (${best[1].toFixed(1)}). ` +
+      (low === 0 ? "Nobody gave a 3 or lower. " : `${low} ${low === 1 ? "person" : "people"} gave a 3 or lower. `) +
+      `${said.length} of ${gN} left a comment${price ? ", and " + price + (price === 1 ? " mentions" : " mention") + " price" : ""}.`;
+    if (gh / gN >= 0.4) p3.push("Many know about the new items but buy what they know, and a new item costs more. A discount or buy-one-get-one on it lowers the risk.");
+    if (gn / gN >= 0.3) p3.push("Many haven't heard of them. Screens, emails and online ordering only reach people who use them, so more in-person promotion could reach the rest.");
+    if (price >= 2) p3.push("Several mention price. Give the monthly discount campaigns more weight.");
+    if (low > 0 && p3.length < 3) p3.push("Read the lowest ratings' comments first.");
+    p3 = p3.slice(0, 3);
+    if (!p3.length) p3.push("Nothing stands out for this group.");
+  } else p1 = "No one matches these filters.";
+  $("p1").textContent = p1; $("p2").textContent = p2;
+  $("p3").innerHTML = p3.map(t => `<p>${t}</p>`).join("") + (gN ? `<p class="fine">Untested ideas from a small survey.</p>` : "");
+  const loc = c => DATA.filter(r => r.location === c).length;
+  $("foot").textContent = `Collected September to November 2026. ${loc("Lansing")} responses are from the Lansing location, ${loc("West Loop")} from West Loop, and ${loc("Unknown")} didn't say. Most people gave a 4 or a 5, so scores barely differ between groups. Groups under 5 people can swing a lot from one answer.`;
+}
+render();
+$("tog").onclick = () => { const h = $("says").hidden; $("says").hidden = !h; $("tog").setAttribute("aria-expanded", h); $("plus").textContent = h ? "\u2013" : "+"; };
+</script>
+</body>
+</html>
