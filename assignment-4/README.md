@@ -87,3 +87,32 @@ Regulars are a bit more likely to have tried one (7 of 27 against 2 of 15 for "s
 **Why don't people who know about the new items try them?** 22 people know about them and haven't. My guess is they stick to what they know, and a new item costs more, so it feels like a risk. The survey never asked, so the data can't say. I'd add a question like "What kept you from trying them?" (price, I prefer my usual order, nothing looked good, I didn't see them) and compare it with what people actually ordered.
 
 I also can't compare Lansing and West Loop. There are 41 Lansing responses and only 4 from West Loop, so any difference would be noise.
+
+## Task 3: How the project evolved
+
+| | Questions | Data | Visualization | Why it changed |
+|---|---|---|---|---|
+| A1 | 6, mostly comparing Lansing and West Loop | 15 responses | 3 hand sketches | Box toppers ran out, so collection stalled |
+| A2 | 3, about new items, orders by age and satisfaction over time | 35 responses | Stacked bars, an item chart, a click list | West Loop still had only 4 responses, and ratings were almost all 5s |
+| A3 | Could people read the A2 charts? | 10 participants | Static vs interactive stacked bars | The stacked bars were misread |
+| A4 | Who hasn't tried the new items, and why? | 46 responses | One dot per person, linked to ratings and comments | The A3 results |
+
+**Questions and data.** Four of my six A1 questions depended on comparing Lansing and West Loop, but the box toppers ran out and West Loop never got more than 4 responses. In A2 I dropped those and kept three. Satisfaction was almost all 5s and almost everyone orders pizza, so only the new-items question had much to show. That was my last A1 question, and it became the whole project.
+
+![A1 sketch: visit frequency by new items](figures/a1-sketch-frequency-by-new-items.jpg)
+
+**Visualization design.** My A1 sketches were age by order type, a satisfaction dot strip, and a grid of visit frequency by new items (above). The grid became stacked bars in A2, plus an item chart and a click list.
+
+![A2 stacked bars](figures/a2-stacked-bars.png)
+
+I dropped the satisfaction strip because ratings barely vary. The one-glyph-per-person idea from my first sketch came back in A4, where every respondent is a dot.
+
+![A1 sketch: age by order type](figures/a1-sketch-age-by-order.jpg)
+
+**Evaluation.** In A3, 10 people answered two questions on a static and an interactive version. The interactive one was faster (median 9.4 s against 15.5 s) but less accurate (8 of 20 right against 11 of 20).
+
+![A3 accuracy](figures/a3-accuracy.png)
+
+On the share question, all 15 wrong answers picked the group with more people, so people read counts as shares. Two interactive answers also came from reading the wrong color. So the final version shows one dot per person, the number of people in every group, shares in words, and the colors next to their names. I haven't tested the final interface with new participants, so I can't say whether this fixed the problems.
+
+**Findings.** My starting assumptions changed (details in Task 2). I expected regulars to know the menu best, and I expected price to be what keeps people from trying new items. The data showed neither. Age told me little about orders in A2 but turned out to matter for the new items. That left a question the survey can't answer: why people who know about the items still don't try them.
