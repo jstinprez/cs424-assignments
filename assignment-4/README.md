@@ -10,6 +10,7 @@ To rebuild it you need Python 3 and pandas (`pip install pandas`). From inside t
 ```
 python code/01_clean.py       # cleans the survey -> data/processed/survey_clean.csv
 python code/02_build_app.py   # fills code/app_template.html with the data -> app.html
+python code/03_findings.py    # prints the counts behind the Task 2 findings
 ```
 
 ## Task 1: The interface
