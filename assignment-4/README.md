@@ -13,6 +13,12 @@ python code/02_build_app.py   # fills code/app_template.html with the data -> ap
 python code/03_findings.py    # prints the counts behind the Task 2 findings
 ```
 
+Task 4 also uses `code/check_controls.py`, which checks that the filters don't move when clicked. It needs Playwright (`pip install playwright`, then `playwright install chromium`):
+ 
+```
+python code/check_controls.py
+```
+
 ## Task 1: The interface
 
 ![The final interface](figures/final-app.png)
@@ -30,11 +36,11 @@ Every dot is one survey respondent, grouped by age. Black means they tried a new
 **What I changed because of the A3 study**
 
 1. *People compared counts when asked about shares.* Only 5 of 20 answers to the "larger share" question were right, and all 15 wrong ones picked the group with more people. Before, the groups were stacked bars of different lengths (below). Now each group shows its number of people, each dot is one person, and the headline gives shares in words ("8 of 8"). The rows still differ in length, so comparing shares by eye is still hard. The words carry that part.
-2. *Some people read the wrong color in the interactive version.* All 4 wrong interactive answers in Task 2 took under 9 seconds, and two of them (17) came from the wrong category. Before, you matched a bar color to a separate legend. Now the colors sit next to their names in the "Show only" filter, hovering a dot spells out the status, and the headline says what a filter is showing ("Showing the 9 people who tried a new item").
+2. *Some people read the wrong color in the interactive version.* All 4 wrong interactive answers in Task 2 took under 9 seconds, and two of them came from the wrong category. Before, you matched a bar color to a separate legend. Now the colors sit next to their names in the "Show only" filter, hovering a dot spells out the status, and the headline says what a filter is showing ("Showing the 9 people who tried a new item").
 
 ![Before: the A3 static chart](figures/a3-static-chart.png)
 
-**Example.** Click 45-54. All 8 dots are red: everyone knows about the new items and none have tried one (`figures/final-app-45-54.png`). One comment says "That's why I've never had a chance to try anything else". Click 25-34 and the dots are mostly grey, so most of that group has never heard of them. Those are two different problems, visible in a few clicks.
+**Example.** Click 45-54. All 8 dots are red: everyone knows about the new items and none have tried one (`figures/final-app-45-54.png`). One comment says "That's why I've never had a chance to try anything else". Click 25-34 and the dots are mostly grey, so most of that group has never heard of them. 
 
 **Limits**
 - Most ratings are 4 or 5 (34 of 46 gave a 5), so ratings barely separate groups.
@@ -63,7 +69,7 @@ Only 9 of 46 have tried a new item. 22 know about them and haven't tried, and 15
 | 45-54 | 0 | 8 | 0 | 8 |
 | 55+ | 2 | 7 | 4 | 13 |
 
-All 8 people aged 45-54 know about the items and none have tried one. In the 25-34 group, 5 of 7 have never heard of them. I read these as two different problems: the 45-54 group is already reached, so more advertising probably won't help, while the 25-34 group mostly hasn't been reached. The groups are small and the answers are self-reported, so one or two answers can change the picture.
+All 8 people aged 45-54 know about the items and none have tried one. In the 25-34 group, 5 of 7 have never heard of them. I read these as two different problems: the 45-54 group is already reached, so more advertising probably won't help, while the 25-34 group mostly hasn't been reached.
 
 ### Finding 2: Even regular customers often haven't heard of the new items
 
@@ -81,7 +87,7 @@ Regulars are a bit more likely to have tried one (7 of 27 against 2 of 15 for "s
 
 **Question:** what do customers write when asked what Beggars could improve, and does it connect to the new items? I read all 27 comments and tagged each by hand (`data/processed/comment_topics.csv`), then checked which new-item group each person was in.
 
-10 comments are praise, 6 are about the food (seasoning, sauce, salt, portions), 4 about service or ordering, and 4 about price. Only 2 are about other menu items, such as "That's why I've never had a chance to try anything else." All 4 people who mention price have tried a new item, and nobody who hasn't tried one mentions price. I read this as customers thinking about the pizza first. It doesn't show that price keeps people from trying new items. With only 27 comments and my own tagging, it's a rough picture, and the question asks what to improve, so happy customers often leave it blank.
+10 comments are praise, 6 are about the food (seasoning, sauce, salt, portions), 4 about service or ordering, and 4 about price. Only 2 are about other menu items, such as "That's why I've never had a chance to try anything else." All 4 people who mention price have tried a new item, and nobody who hasn't tried one mentions price. I read this as customers thinking about the pizza only. It doesn't show that price keeps people from trying new items. With only 27 comments and my own tagging, it's a rough picture, and the question asks what to improve, so happy customers often leave it blank.
 
 ### What the data couldn't answer
 
@@ -117,3 +123,30 @@ I dropped the satisfaction strip because ratings barely vary. The one-glyph-per-
 On the share question, all 15 wrong answers picked the group with more people, so people read counts as shares. Two interactive answers also came from reading the wrong color. So the final version shows one dot per person, the number of people in every group, shares in words, and the colors next to their names. I haven't tested the final interface with new participants, so I can't say whether this fixed the problems.
 
 **Findings.** My starting assumptions changed (details in Task 2). I expected regulars to know the menu best, and I expected price to be what keeps people from trying new items. The data showed neither. Age told me little about orders in A2 but turned out to matter for the new items. That left a question the survey can't answer: why people who know about the items still don't try them.
+
+## Task 4: Development process and contributions
+
+### Challenge 1 (development): The first charting tool was too limiting
+
+I started with Altair. It was quick, but I couldn't control the layout, and linking the charts together was awkward. Sorting the age groups also broke the chart with this error:
+
+```
+Error: Illegal callee type: MemberExpression
+```
+
+The chart's expression language doesn't allow the function call I used, so I swapped in a different one. I rebuilt the app in plain HTML and JavaScript. The cost is that I now build the tooltips, legend and filters myself. What I learned is that I should use a charting library for a quick draft, and switch to custom code once layout and linked views matter.
+
+### Challenge 2 (visual): The filters jumped when clicked
+
+The selected filter turns bold, and bold text is wider, so every click pushed its neighbors sideways. The logic was fine and only the layout moved, so it was easy to miss. Fixed widths broke whenever a label changed, and bolding every label looked heavy. What worked was reserving the bold width with a hidden bold copy of each label:
+
+```
+.chip .t { display: inline-flex; flex-direction: column; align-items: center; }
+.chip .t::after { content: attr(data-t); font-weight: 700; height: 0;
+                  visibility: hidden; overflow: hidden; }
+```
+
+`code/check_controls.py` clicks every filter at two window widths and compares positions.
+
+### My contributions
+I worked independently as the project's developer and designer. I designed and conducted the survey, created the poster and box toppers, ran the A3 study, and wrote the findings based on my knowledge of Beggars' pricing and marketing. I also developed the interface and made the design decisions, simplifying the initial layout, choosing Helvetica as the typeface, and creating the potential suggestions to improve Beggars's marketing.
